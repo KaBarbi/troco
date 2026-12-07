@@ -180,8 +180,14 @@ export default function App() {
     <main className="flex min-h-dvh flex-col lg:flex-row">
       <section className="flex flex-col px-6 py-8 sm:px-12 lg:w-1/2 lg:px-20 lg:py-14">
         <header className="flex items-center justify-between gap-3">
-          <h1 className="font-serif text-5xl italic leading-none lg:text-6xl">
-            troco
+          <h1 className="leading-none">
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="troco"
+              width={640}
+              height={199}
+              className="h-9 w-auto lg:h-11"
+            />
           </h1>
           <div className="flex flex-row-reverse items-center gap-2">
             <LocaleToggle
