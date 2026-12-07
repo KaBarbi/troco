@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 import {
   formatMoney,
   loadLocale,
@@ -6,7 +6,7 @@ import {
   saveLocale,
   type Locale,
   type Messages,
-} from "./i18n";
+} from './i18n'
 import {
   formatWorkTime,
   hourlyRate,
@@ -14,24 +14,24 @@ import {
   priceToMinutes,
   saveSettings,
   type Settings,
-} from "./lib";
+} from './lib'
 
 const input =
-  "w-full rounded-xl border border-blue/70 bg-transparent px-4 py-3 text-lg outline-none placeholder:text-blue/40 focus:border-blue focus:ring-2 focus:ring-blue/20";
+  'w-full rounded-xl border border-blue/70 bg-transparent px-4 py-3 text-lg outline-none placeholder:text-blue/40 focus:border-blue focus:ring-2 focus:ring-blue/20'
 
 function LocaleToggle({
   locale,
   onChange,
   label,
 }: {
-  locale: Locale;
-  onChange: (l: Locale) => void;
-  label: string;
+  locale: Locale
+  onChange: (l: Locale) => void
+  label: string
 }) {
   const options: { value: Locale; text: string }[] = [
-    { value: "pt-BR", text: "PT" },
-    { value: "en", text: "EN" },
-  ];
+    { value: 'pt-BR', text: 'PT' },
+    { value: 'en', text: 'EN' },
+  ]
   return (
     <div
       role="group"
@@ -45,15 +45,15 @@ function LocaleToggle({
           aria-pressed={locale === o.value}
           onClick={() => onChange(o.value)}
           className={
-            "rounded-full px-3 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-blue/40 " +
-            (locale === o.value ? "bg-blue text-oat" : "hover:bg-blue/10")
+            'rounded-full px-3 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-blue/40 ' +
+            (locale === o.value ? 'bg-blue text-oat' : 'hover:bg-blue/10')
           }
         >
           {o.text}
         </button>
       ))}
     </div>
-  );
+  )
 }
 
 function SettingsForm({
@@ -62,36 +62,36 @@ function SettingsForm({
   onCancel,
   m,
 }: {
-  initial: Settings | null;
-  onSave: (s: Settings) => void;
-  onCancel?: () => void;
-  m: Messages;
+  initial: Settings | null
+  onSave: (s: Settings) => void
+  onCancel?: () => void
+  m: Messages
 }) {
-  const [salary, setSalary] = useState(initial ? String(initial.salary) : "");
+  const [salary, setSalary] = useState(initial ? String(initial.salary) : '')
   const [hoursPerDay, setHoursPerDay] = useState(
     String(initial?.hoursPerDay ?? 8),
-  );
+  )
   const [daysPerWeek, setDaysPerWeek] = useState(
     String(initial?.daysPerWeek ?? 5),
-  );
+  )
 
   const parsed = {
     salary: Number(salary),
     hoursPerDay: Number(hoursPerDay),
     daysPerWeek: Number(daysPerWeek),
-  };
+  }
   const valid =
     parsed.salary > 0 &&
     parsed.hoursPerDay > 0 &&
     parsed.daysPerWeek > 0 &&
-    parsed.daysPerWeek <= 7;
+    parsed.daysPerWeek <= 7
 
   return (
     <form
       className="space-y-5"
       onSubmit={(e) => {
-        e.preventDefault();
-        if (valid) onSave(parsed);
+        e.preventDefault()
+        if (valid) onSave(parsed)
       }}
     >
       <label className="block space-y-2">
@@ -154,26 +154,26 @@ function SettingsForm({
         )}
       </div>
     </form>
-  );
+  )
 }
 
 export default function App() {
-  const [settings, setSettings] = useState<Settings | null>(loadSettings);
-  const [locale, setLocale] = useState<Locale>(loadLocale);
-  const [editing, setEditing] = useState(false);
-  const [price, setPrice] = useState("");
+  const [settings, setSettings] = useState<Settings | null>(loadSettings)
+  const [locale, setLocale] = useState<Locale>(loadLocale)
+  const [editing, setEditing] = useState(false)
+  const [price, setPrice] = useState('')
 
-  const m = messages[locale];
-  const showForm = !settings || editing;
-  const minutes = settings ? priceToMinutes(Number(price) || 0, settings) : 0;
+  const m = messages[locale]
+  const showForm = !settings || editing
+  const minutes = settings ? priceToMinutes(Number(price) || 0, settings) : 0
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    document.documentElement.lang = locale
+  }, [locale])
 
   function changeLocale(l: Locale) {
-    saveLocale(l);
-    setLocale(l);
+    saveLocale(l)
+    setLocale(l)
   }
 
   return (
@@ -226,9 +226,9 @@ export default function App() {
                 m={m}
                 onCancel={settings ? () => setEditing(false) : undefined}
                 onSave={(s) => {
-                  saveSettings(s);
-                  setSettings(s);
-                  setEditing(false);
+                  saveSettings(s)
+                  setSettings(s)
+                  setEditing(false)
                 }}
               />
             </>
@@ -238,8 +238,8 @@ export default function App() {
                 {m.priceTitle}
               </span>
               <input
-                autoFocus={window.matchMedia("(pointer: fine)").matches}
-                className={input + " text-3xl"}
+                autoFocus={window.matchMedia('(pointer: fine)').matches}
+                className={input + ' text-3xl'}
                 type="number"
                 min="0"
                 step="any"
@@ -285,5 +285,5 @@ export default function App() {
         </footer>
       </section>
     </main>
-  );
+  )
 }

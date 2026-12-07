@@ -20,7 +20,11 @@ export function priceToMinutes(price: number, s: Settings): number {
 }
 
 /** Formats minutes as work days, hours and minutes. */
-export function formatWorkTime(totalMinutes: number, hoursPerDay: number, m: Messages): string {
+export function formatWorkTime(
+  totalMinutes: number,
+  hoursPerDay: number,
+  m: Messages,
+): string {
   if (totalMinutes <= 0) return `0 ${m.minuteUnit}`
   const minutesPerDay = hoursPerDay * 60
   const days = Math.floor(totalMinutes / minutesPerDay)
