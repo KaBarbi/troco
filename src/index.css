@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors, slightly softened so the page is easier on the eyes */
+  --color-oat: #f5efe3;
+  --color-blue: #1d56cf;
+  --color-blue-deep: #1a4bb4;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Hide number spinners: the value is typed, and spinners clutter the field */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  background: var(--color-oat);
+  color: var(--color-blue);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
