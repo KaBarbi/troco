@@ -24,6 +24,7 @@ export type Messages = {
   modePrice: string
   modeTime: string
   timeTitle: string
+  daysLabel: string
   hoursLabel: string
   minutesLabel: string
   youEarn: string

@@ -164,13 +164,17 @@ export default function App() {
   const [editing, setEditing] = useState(false)
   const [price, setPrice] = useState('')
   const [mode, setMode] = useState<'price' | 'time'>('price')
+  const [daysIn, setDaysIn] = useState('')
   const [hours, setHours] = useState('')
   const [mins, setMins] = useState('')
 
   const m = messages[locale]
   const showForm = !settings || editing
   const minutes = settings ? priceToMinutes(Number(price) || 0, settings) : 0
-  const workedMinutes = (Number(hours) || 0) * 60 + (Number(mins) || 0)
+  const workedMinutes =
+    (Number(daysIn) || 0) * (settings?.hoursPerDay ?? 0) * 60 +
+    (Number(hours) || 0) * 60 +
+    (Number(mins) || 0)
   const money = settings ? minutesToMoney(workedMinutes, settings) : 0
 
   useEffect(() => {
@@ -292,7 +296,22 @@ export default function App() {
                   <p className="font-serif text-4xl leading-tight lg:text-5xl">
                     {m.timeTitle}
                   </p>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-3 gap-4">
+                    <label className="block space-y-2">
+                      <span className="text-base font-semibold">
+                        {m.daysLabel}
+                      </span>
+                      <input
+                        className={input + ' text-3xl'}
+                        type="number"
+                        min="0"
+                        step="any"
+                        inputMode="decimal"
+                        placeholder="0"
+                        value={daysIn}
+                        onChange={(e) => setDaysIn(e.target.value)}
+                      />
+                    </label>
                     <label className="block space-y-2">
                       <span className="text-base font-semibold">
                         {m.hoursLabel}

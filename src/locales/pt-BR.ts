@@ -25,6 +25,7 @@ export const ptBR: Messages = {
   modePrice: 'Preço em tempo',
   modeTime: 'Tempo em dinheiro',
   timeTitle: 'Quanto tempo você trabalhou?',
+  daysLabel: 'Dias',
   hoursLabel: 'Horas',
   minutesLabel: 'Minutos',
   youEarn: 'Você ganha',

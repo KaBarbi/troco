@@ -25,6 +25,7 @@ export const en: Messages = {
   modePrice: 'Price to time',
   modeTime: 'Time to money',
   timeTitle: 'How long do you work?',
+  daysLabel: 'Days',
   hoursLabel: 'Hours',
   minutesLabel: 'Minutes',
   youEarn: 'You earn',
