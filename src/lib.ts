@@ -19,6 +19,11 @@ export function priceToMinutes(price: number, s: Settings): number {
   return rate > 0 ? Math.round((price / rate) * 60) : 0
 }
 
+/** Money earned by working `minutes`. */
+export function minutesToMoney(minutes: number, s: Settings): number {
+  return (hourlyRate(s) * minutes) / 60
+}
+
 /** Formats minutes as work days, hours and minutes. */
 export function formatWorkTime(
   totalMinutes: number,

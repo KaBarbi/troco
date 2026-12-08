@@ -21,4 +21,11 @@ export type Messages = {
   minuteUnit: string
   /** ISO 4217 currency code used to format money, e.g. BRL or USD. */
   currency: string
+  modePrice: string
+  modeTime: string
+  timeTitle: string
+  hoursLabel: string
+  minutesLabel: string
+  youEarn: string
+  inThatTime: string
 }

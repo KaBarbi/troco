@@ -11,6 +11,7 @@ import {
   formatWorkTime,
   hourlyRate,
   loadSettings,
+  minutesToMoney,
   priceToMinutes,
   saveSettings,
   type Settings,
@@ -162,10 +163,15 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(loadLocale)
   const [editing, setEditing] = useState(false)
   const [price, setPrice] = useState('')
+  const [mode, setMode] = useState<'price' | 'time'>('price')
+  const [hours, setHours] = useState('')
+  const [mins, setMins] = useState('')
 
   const m = messages[locale]
   const showForm = !settings || editing
   const minutes = settings ? priceToMinutes(Number(price) || 0, settings) : 0
+  const workedMinutes = (Number(hours) || 0) * 60 + (Number(mins) || 0)
+  const money = settings ? minutesToMoney(workedMinutes, settings) : 0
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -239,22 +245,88 @@ export default function App() {
               />
             </>
           ) : (
-            <label className="block space-y-4">
-              <span className="block font-serif text-4xl leading-tight lg:text-5xl">
-                {m.priceTitle}
-              </span>
-              <input
-                autoFocus={window.matchMedia('(pointer: fine)').matches}
-                className={input + ' text-3xl'}
-                type="number"
-                min="0"
-                step="any"
-                inputMode="decimal"
-                placeholder={m.pricePlaceholder}
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-              />
-            </label>
+            <div className="space-y-6">
+              <div
+                role="group"
+                className="inline-flex rounded-full border border-blue/50 p-0.5 text-sm"
+              >
+                {(
+                  [
+                    ['price', m.modePrice],
+                    ['time', m.modeTime],
+                  ] as const
+                ).map(([v, text]) => (
+                  <button
+                    key={v}
+                    type="button"
+                    aria-pressed={mode === v}
+                    onClick={() => setMode(v)}
+                    className={
+                      'rounded-full px-4 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-blue/40 ' +
+                      (mode === v ? 'bg-blue text-oat' : 'hover:bg-blue/10')
+                    }
+                  >
+                    {text}
+                  </button>
+                ))}
+              </div>
+              {mode === 'price' ? (
+                <label className="block space-y-4">
+                  <span className="block font-serif text-4xl leading-tight lg:text-5xl">
+                    {m.priceTitle}
+                  </span>
+                  <input
+                    autoFocus={window.matchMedia('(pointer: fine)').matches}
+                    className={input + ' text-3xl'}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
+                    placeholder={m.pricePlaceholder}
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                  />
+                </label>
+              ) : (
+                <div className="space-y-4">
+                  <p className="font-serif text-4xl leading-tight lg:text-5xl">
+                    {m.timeTitle}
+                  </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <label className="block space-y-2">
+                      <span className="text-base font-semibold">
+                        {m.hoursLabel}
+                      </span>
+                      <input
+                        className={input + ' text-3xl'}
+                        type="number"
+                        min="0"
+                        step="any"
+                        inputMode="decimal"
+                        placeholder="0"
+                        value={hours}
+                        onChange={(e) => setHours(e.target.value)}
+                      />
+                    </label>
+                    <label className="block space-y-2">
+                      <span className="text-base font-semibold">
+                        {m.minutesLabel}
+                      </span>
+                      <input
+                        className={input + ' text-3xl'}
+                        type="number"
+                        min="0"
+                        step="any"
+                        inputMode="decimal"
+                        placeholder="0"
+                        value={mins}
+                        onChange={(e) => setMins(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
         </div>
 
@@ -270,11 +342,17 @@ export default function App() {
         >
           {settings && !showForm ? (
             <>
-              <p className="text-xl opacity-80 sm:text-2xl">{m.thatIs}</p>
-              <p className="mt-3 text-balance break-words font-serif text-6xl italic leading-[1.05] sm:text-7xl lg:text-8xl">
-                {formatWorkTime(minutes, settings.hoursPerDay, m)}
+              <p className="text-xl opacity-80 sm:text-2xl">
+                {mode === 'price' ? m.thatIs : m.youEarn}
               </p>
-              <p className="mt-3 text-xl opacity-80 sm:text-2xl">{m.ofWork}</p>
+              <p className="mt-3 text-balance break-words font-serif text-6xl italic leading-[1.05] sm:text-7xl lg:text-8xl">
+                {mode === 'price'
+                  ? formatWorkTime(minutes, settings.hoursPerDay, m)
+                  : formatMoney(money, locale)}
+              </p>
+              <p className="mt-3 text-xl opacity-80 sm:text-2xl">
+                {mode === 'price' ? m.ofWork : m.inThatTime}
+              </p>
               <p className="mt-12 text-lg opacity-70 sm:text-xl">
                 {m.hourWorth(formatMoney(hourlyRate(settings), locale))}
               </p>

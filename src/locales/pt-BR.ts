@@ -22,4 +22,11 @@ export const ptBR: Messages = {
   hourUnit: 'h',
   minuteUnit: 'min',
   currency: 'BRL',
+  modePrice: 'Preço em tempo',
+  modeTime: 'Tempo em dinheiro',
+  timeTitle: 'Quanto tempo você trabalhou?',
+  hoursLabel: 'Horas',
+  minutesLabel: 'Minutos',
+  youEarn: 'Você ganha',
+  inThatTime: 'nesse tempo',
 }

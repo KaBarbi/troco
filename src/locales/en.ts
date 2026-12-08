@@ -22,4 +22,11 @@ export const en: Messages = {
   hourUnit: 'h',
   minuteUnit: 'min',
   currency: 'USD',
+  modePrice: 'Price to time',
+  modeTime: 'Time to money',
+  timeTitle: 'How long do you work?',
+  hoursLabel: 'Hours',
+  minutesLabel: 'Minutes',
+  youEarn: 'You earn',
+  inThatTime: 'in that time',
 }
